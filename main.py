@@ -69,7 +69,7 @@ def neg(b,t,d,a,be,pl,nc,pa):
  cap=bool(mv[0][1])
  if d<=0 and(not cap or d<=-8):return ev(b,t)
  k=(tuple(b),t,nc);e=TT.get(k);a0=a
- if e and e[0]>=d and(e[2]==0 or(e[2]==1 and e[1]>=be)or(e[2]==2 and e[1]<=a)):return e[1]
+ if e and pl and e[0]>=d and(e[2]==0 or(e[2]==1 and e[1]>=be)or(e[2]==2 and e[1]<=a)):return e[1]
  km=KIL.get(pl)
  def key(m):
   path,cp=m;p=b[path[0]]
@@ -113,7 +113,7 @@ while True:
  if g.get("status")=="done":break
  while g.get("status")=="your_move":
   pos=g["position"];b=[MP[c] for c in pos.split()[0]];t=0 if pos.split()[1]=="b" else 1
-  nc=int(pos.split()[2]);pa=g["plies"];mv=gen(b,t)
+  nc=int(pos.split()[2]);pa=g["plies"];mv=gen(b,t);LM=g["legal_moves"];GI=g["game"]
   if len(mv)==1:m,sc=mv[0],0
   else:
    N=0;m=mv[0];sc=0
@@ -124,6 +124,6 @@ while True:
     if sc<=-MATE+100:break
   g=post("/resign",{"game":g["game"]}) if sc<=-MATE+100 else post("/move",{"game":g["game"],"move":name(m)})
   if g.get("status")=="err":
-   for lm in g["legal_moves"]:
-    g=post("/move",{"game":g["game"],"move":lm})
+   for lm in LM:
+    g=post("/move",{"game":GI,"move":lm})
     if g.get("status")!="err":break
