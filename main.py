@@ -22,7 +22,7 @@ MB=tuple(100+int(x,36) for x in BM);KB=tuple(300+int(x,36) for x in BK)
 MW=tuple(100+int(BM[31-i],36) for i in range(32));KW=tuple(300+int(BK[31-i],36) for i in range(32))
 V=((),MB,KB,MW,KW)
 TT={};KIL={};HIS={}
-N=0;BUD=15000;MATE=30000;BESTM=None
+N=0;BUD=20000;MATE=30000;BESTM=None
 class AB(Exception):pass
 def ev(b,t):
  s=0;n=0
